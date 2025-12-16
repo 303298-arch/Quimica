@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de la Teoría Atómica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #1a237e;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #5c6bc0;
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        /* Línea de tiempo vertical */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3949ab, #5c6bc0, #3949ab);
+            border-radius: 4px;
+            z-index: 1;
+        }
+        
+        /* Elementos de la línea de tiempo */
+        .timeline-item {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            width: 85%;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 5%;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 5%;
+        }
+        
+        .year {
+            display: inline-block;
+            background: #3949ab;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scientist-name {
+            font-size: 1.6rem;
+            color: #1a237e;
+            margin-bottom: 8px;
+            border-bottom: 3px solid #5c6bc0;
+            padding-bottom: 6px;
+        }
+        
+        .model-title {
+            font-size: 1.2rem;
+            color: #3949ab;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            gap: 25px;
+            margin-top: 10px;
+        }
+        
+        .info-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .info-text {
+            margin-bottom: 15px;
+        }
+        
+        .info-text p {
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: #444;
+            font-size: 0.95rem;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #1a237e;
+            font-size: 0.95rem;
+        }
+        
+        .image-section {
+            flex: 1;
+            min-width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .image-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            background: #fff;
+            padding: 5px;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+            padding: 8px;
+            background: #f8f9fa;
+            font-weight: 500;
+        }
+        
+        /* Puntos en la línea de tiempo */
+        .timeline-point {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 6px solid #3949ab;
+            border-radius: 50%;
+            z-index: 3;
+            top: 0;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-point {
+            left: calc(50% - 6px);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-point {
+            left: calc(50% - 6px);
+        }
+        
+        /* Pie de página */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: white;
+            font-size: 0.85rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .timeline-line {
+                left: 80px;
+            }
+            
+            .timeline-content {
+                width: 85%;
+                margin-left: 100px !important;
+                margin-right: 5% !important;
+            }
+            
+            .timeline-point {
+                left: 80px;
+            }
+            
+            .image-section {
+                min-width: 100%;
+            }
+            
+            .image-container img {
+                height: 220px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 40px;
+            }
+            
+            .timeline-content {
+                width: 90%;
+                margin-left: 60px !important;
+                padding: 15px;
+            }
+            
+            .timeline-point {
+                left: 40px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .scientist-name {
+                font-size: 1.4rem;
+            }
+            
+            .image-container img {
+                height: 180px;
+            }
+            
+            .info-section, .image-section {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .timeline-line {
+                left: 25px;
+            }
+            
+            .timeline-content {
+                width: 95%;
+                margin-left: 40px !important;
+                padding: 12px;
+            }
+            
+            .timeline-point {
+                left: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .scientist-name {
+                font-size: 1.3rem;
+            }
+            
+            .image-container img {
+                height: 160px;
+            }
+            
+            .year {
+                font-size: 1rem;
+                padding: 5px 12px;
+            }
+        }
+        
+        /* Colores diferentes para cada científico */
+        .democritus { border-top: 5px solid #8e24aa; }
+        .dalton { border-top: 5px solid #d81b60; }
+        .thomson { border-top: 5px solid #f4511e; }
+        .rutherford { border-top: 5px solid #039be5; }
+        .bohr { border-top: 5px solid #00897b; }
+        .sommerfeld { border-top: 5px solid #7cb342; }
+        .broglie { border-top: 5px solid #ffb300; }
+        .pauli { border-top: 5px solid #5d4037; }
+        .schrodinger { border-top: 5px solid #6a1b9a; }
+        .heisenberg { border-top: 5px solid #0277bd; }
+        .chadwick { border-top: 5px solid #ad1457; }
+        
+        /* Mejoras para el texto más compacto */
+        .compact-text {
+            font-size: 0.92rem;
+            line-height: 1.35;
+        }
+        
+        .compact-text p {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-atom"></i> Evolución de la Teoría Atómica</h1>
+            <p class="subtitle">Desde la antigua Grecia hasta el modelo mecánico-cuántico. Una línea de tiempo visual de los hitos que definieron nuestra comprensión del átomo.</p>
+        </header>
+        
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <!-- Demócrito y Leucipo -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content democritus">
+                    <span class="year">400 a.C.</span>
+                    <h2 class="scientist-name">Demócrito y Leucipo</h2>
+                    <div class="model-title">Átomo Indivisible</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Propusieron que la materia está compuesta de partículas indivisibles llamadas "átomos" (a-tomos: sin división).</p>
+                                <p><span class="info-label">Limitaciones:</span> Concepto filosófico sin base experimental. No explicaba propiedades específicas ni interacciones.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Primer concepto de partícula fundamental, aunque permaneció olvidado por siglos.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-pAODpxdMBvfQQbLmikEj2o4f6-7_bUnJvg&s" alt="Demócrito">
+                                <div class="image-caption">Demócrito</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://cdn0.geoenciclopedia.com/es/posts/5/4/2/modelo_atomico_de_democrito_245_orig.jpg" alt="Átomo indivisible">
+                                <div class="image-caption">Átomo indivisible</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- John Dalton -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content dalton">
+                    <span class="year">1808</span>
+                    <h2 class="scientist-name">John Dalton</h2>
+                    <div class="model-title">Modelo de Esferas Sólidas</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Primera teoría atómica científica. Átomos esféricos, indivisibles. Elementos con átomos idénticos.</p>
+                                <p><span class="info-label">Limitaciones:</span> No explicaba electricidad, rayos catódicos ni radiactividad. Átomo considerado indivisible.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Base de la química moderna. Estableció ley de proporciones múltiples.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/John_Dalton_by_Charles_Turner.jpg/250px-John_Dalton_by_Charles_Turner.jpg" alt="John Dalton">
+                                <div class="image-caption">John Dalton</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4B2tIQX-ggN7rMEwc0RjH75SpiNHtVhAoQ&s" alt="Esferas sólidas">
+                                <div class="image-caption">Esferas sólidas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- J.J. Thomson -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content thomson">
+                    <span class="year">1897</span>
+                    <h2 class="scientist-name">J.J. Thomson</h2>
+                    <div class="model-title">Modelo del Pudín de Pasas</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Descubrimiento del electrón. Átomo como esfera positiva con electrones incrustados.</p>
+                                <p><span class="info-label">Limitaciones:</span> No explicaba resultados del experimento de Rutherford. Sin núcleo central.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Demostró que el átomo es divisible. Primer modelo con partículas subatómicas.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/J.J._Thomson_LCCN2014715407.jpg/960px-J.J._Thomson_LCCN2014715407.jpg" alt="J.J. Thomson">
+                                <div class="image-caption">J.J. Thomson</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://edbar01.wordpress.com/wp-content/uploads/2014/05/modelo-de-thompson-1.png" alt="Modelo del pudín">
+                                <div class="image-caption">Modelo del pudín de pasas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ernest Rutherford -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content rutherford">
+                    <span class="year">1911</span>
+                    <h2 class="scientist-name">Ernest Rutherford</h2>
+                    <div class="model-title">Modelo Nuclear o Planetario</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Descubrió el núcleo atómico. Electrones orbitan alrededor de núcleo pequeño y denso.</p>
+                                <p><span class="info-label">Limitaciones:</span> No explicaba estabilidad del átomo (electrones deberían caer al núcleo).</p>
+                                <p><span class="info-label">Impacto histórico:</span> Estableció estructura nuclear del átomo. Revolucionó la física atómica.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg/960px-Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg" alt="Ernest Rutherford">
+                                <div class="image-caption">Ernest Rutherford</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://cdn.todamateria.com/imagenes/rutherford-modelo-atomico-cke.jpg" alt="Modelo nuclear">
+                                <div class="image-caption">Modelo nuclear</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Niels Bohr -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content bohr">
+                    <span class="year">1913</span>
+                    <h2 class="scientist-name">Niels Bohr</h2>
+                    <div class="model-title">Modelo de Órbitas Cuantizadas</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Incorporó teoría cuántica al átomo. Electrones en niveles de energía discretos sin irradiar energía.</p>
+                                <p><span class="info-label">Limitaciones:</span> Solo funcionaba para hidrógeno. No explicaba espectros de átomos complejos.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Unió física clásica con cuántica. Explicó espectros de emisión. Premio Nobel 1922.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Niels_Bohr.jpg/250px-Niels_Bohr.jpg" alt="Niels Bohr">
+                                <div class="image-caption">Niels Bohr</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://www.lifeder.com/wp-content/uploads/2018/02/modelo-at%C3%B3mico-de-Bohr-lifeder-educaci%C3%B3n.jpg" alt="Órbitas cuantizadas">
+                                <div class="image-caption">Órbitas cuantizadas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Arnold Sommerfeld -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content sommerfeld">
+                    <span class="year">1916</span>
+                    <h2 class="scientist-name">Arnold Sommerfeld</h2>
+                    <div class="model-title">Órbitas Elípticas y Números Cuánticos</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Extendió modelo de Bohr con órbitas elípticas. Introdujo números cuánticos azimutal y magnético.</p>
+                                <p><span class="info-label">Limitaciones:</span> Modelo semiclássico que no incorporaba completamente mecánica cuántica.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Mejoró explicación de espectros atómicos complejos. Preparó camino para mecánica cuántica.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4gZeb4EvNpd8g2H0h3eaYcHrN9kh50PwXdg&s" alt="Arnold Sommerfeld">
+                                <div class="image-caption">Arnold Sommerfeld</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://wp2.rinconeducativo.org/wp-content/uploads/2021/12/modelo_atomico_sommerfeld.png" alt="Órbitas elípticas">
+                                <div class="image-caption">Órbitas elípticas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Louis de Broglie -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content broglie">
+                    <span class="year">1924</span>
+                    <h2 class="scientist-name">Louis de Broglie</h2>
+                    <div class="model-title">Dualidad Onda-Partícula</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Propuso que partículas como electrones tienen propiedades ondulatorias (longitud de onda asociada).</p>
+                                <p><span class="info-label">Limitaciones:</span> Concepto teórico que necesitaba verificación experimental.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Base de mecánica cuántica ondulatoria. Explicó cuantización como ondas estacionarias. Premio Nobel 1929.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Prince_Louis-Victor_de_Broglie.jpg" alt="Louis de Broglie">
+                                <div class="image-caption">Louis de Broglie</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://web.sbu.edu/chemistry/wier/electrons/bohrstandingwave.jpg" alt="Dualidad onda-partícula">
+                                <div class="image-caption">Dualidad onda-partícula</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wolfgang Pauli -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content pauli">
+                    <span class="year">1925</span>
+                    <h2 class="scientist-name">Wolfgang Pauli</h2>
+                    <div class="model-title">Principio de Exclusión</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Dos electrones no pueden tener mismos cuatro números cuánticos. Explica estructura de capas electrónicas.</p>
+                                <p><span class="info-label">Limitaciones:</span> No explica por qué se cumple, solo que es propiedad fundamental de fermiones.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Explicó tabla periódica y propiedades químicas de elementos. Premio Nobel 1945.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Pauli.jpg/250px-Pauli.jpg" alt="Wolfgang Pauli">
+                                <div class="image-caption">Wolfgang Pauli</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://wp2.rinconeducativo.org/wp-content/uploads/2018/04/pauli_spin.gif" alt="Principio de exclusión">
+                                <div class="image-caption">Principio de exclusión</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Erwin Schrödinger -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content schrodinger">
+                    <span class="year">1926</span>
+                    <h2 class="scientist-name">Erwin Schrödinger</h2>
+                    <div class="model-title">Ecuación de Onda y Modelo de Nube Electrónica</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Ecuación fundamental de mecánica cuántica. Describe evolución de función de onda.</p>
+                                <p><span class="info-label">Limitaciones:</span> No relativista. No incluye espín del electrón. Interpretación probabilística controvertida.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Fundamento de mecánica cuántica moderna. Electrones como "nubes" de probabilidad. Premio Nobel 1933.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Erwin_Schr%C3%B6dinger_%281933%29.jpg/250px-Erwin_Schr%C3%B6dinger_%281933%29.jpg" alt="Erwin Schrödinger">
+                                <div class="image-caption">Erwin Schrödinger</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i0.wp.com/misuperclase.com/wp-content/uploads/2018/07/Atomo-de-Schrodinger-1-e1532206028949.jpg" alt="Nube electrónica">
+                                <div class="image-caption">Nube electrónica</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Werner Heisenberg -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content heisenberg">
+                    <span class="year">1927</span>
+                    <h2 class="scientist-name">Werner Heisenberg</h2>
+                    <div class="model-title">Principio de Incertidumbre</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Imposible conocer simultáneamente con precisión posición y momento de partícula cuántica.</p>
+                                <p><span class="info-label">Limitaciones:</span> Establece límites fundamentales a medición, no a deficiencias experimentales.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Fundamentó interpretación probabilística de mecánica cuántica. Cambió filosofía de ciencia. Premio Nobel 1932.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Heisenberg%2CWerner_1926.jpeg/250px-Heisenberg%2CWerner_1926.jpeg" alt="Werner Heisenberg">
+                                <div class="image-caption">Werner Heisenberg</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://tomi-digital-resources.storage.googleapis.com/images/classes/resources/rsc-441307-5f98a90a81085.jpeg" alt="Principio incertidumbre">
+                                <div class="image-caption">Principio de incertidumbre</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- James Chadwick -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content chadwick">
+                    <span class="year">1932</span>
+                    <h2 class="scientist-name">James Chadwick</h2>
+                    <div class="model-title">Descubrimiento del Neutrón</div>
+                    
+                    <div class="content-wrapper">
+                        <div class="info-section compact-text">
+                            <div class="info-text">
+                                <p><span class="info-label">Aportación:</span> Descubrió el neutrón, partícula subatómica sin carga presente en núcleo atómico.</p>
+                                <p><span class="info-label">Limitaciones:</span> No desarrolló modelo atómico completo, pero completó comprensión del núcleo.</p>
+                                <p><span class="info-label">Impacto histórico:</span> Explicó masa atómica y permitió desarrollo de física nuclear. Premio Nobel 1935.</p>
+                            </div>
+                        </div>
+                        <div class="image-section">
+                            <div class="image-container">
+                                <img src="https://cdn.britannica.com/49/182349-050-E7AF5C51/James-Chadwick.jpg" alt="James Chadwick">
+                                <div class="image-caption">James Chadwick</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvC8dEpR1gBkN0D78Ta37lZBkAZWhZHXIHqA&s" alt="Núcleo con protones y neutrones">
+                                <div class="image-caption">Núcleo con protones y neutrones</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Infografía interactiva: Evolución de la Teoría Atómica | Haz clic o pasa el cursor sobre cada tarjeta para interactuar</p>
+        </footer>
+    </div>
+
+    <script>
+        // Agregar interacción a las tarjetas
+        document.querySelectorAll('.timeline-content').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+        });
+        
+        // Mensaje de confirmación
+        console.log("Infografía con imágenes ampliadas cargada correctamente.");
+    </script>
+</body>
+</html>
